@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website></title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+/*Верхняя панель*/
+.topbar {
+    background: #111;
+    color: white;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/*кнопка меню*/
+.menu-btn {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/*затемнение фона*/
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    display: none;
+}
+
+/*боковое меню*/
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -260px;
+    width: 260px;
+    height: 100%;
+    background: #222;
+    color: white;
+    transition: 0.3s;
+    padding-top: 60px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    color: white;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: #333;
+}
+
+.sidebar.open {
+    right: 0;
+}
+
+.overlay.show {
+    display: block;
+}
+
+/*контент*/
+.content {
+    padding: 20px;
+}
+
+</style>
+</head>
+<body>
+<div class="topbar">
+    <div>My site</div>
+    <div class="menu-btn" onclick="toggleMenu()">
+        <i class="fa fa-bars"></i>
+    </div>
+</div>
+<div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+<div id="sidebar" class="sidebar">
+    <a href="#"><i class="fa fa-home"></i>Home</a>
+    <a href="#"><i class="fa fa-user"></i>About</a>
+    <a href="#"><i class="fa fa-envelope"></i>Contact</a>
+</div>
+<div class="content">
+    <h2>Home Page</h2>
+    <p>Cite is Work!</p>
+</div>
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open")
+    document.getElementById("overlay").classList.toggle("show")
+}
+
+</script>
+</body>
+</html>
